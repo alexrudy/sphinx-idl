@@ -111,9 +111,12 @@ class IDLAutoBase(Directive):
         return [directive_line] + content_lines
 
     def get_idl_objects(self, include_file):
-        """docstring for get_idl_objects"""
+        """Yield public objects for both summaries and detailed documentation."""
         parser = IDLParser()
-        return parser.parse(include_file.readlines())
+        for obj in parser.parse(include_file.readlines()):
+            if any(line.strip() == ":meta private:" for line in obj.docstring.splitlines()):
+                continue
+            yield obj
 
 
 class IDLAutoFile(IDLAutoBase):

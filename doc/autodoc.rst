@@ -34,6 +34,19 @@ There is a very simple IDL source documentation parser implemented in parser.py,
 
 .. note:: Any comment which directly precedes the procedure or function definition will be used. The IDL continuous comment style (``;+`` and ``;-``) is not required for the parser to recognize it as a docstring. Note that the docstrings are formatted in restructured text, and not the IDLDOC format.
 
+To omit a function or procedure from generated documentation, put
+``:meta private:`` on its own comment line immediately before the definition
+or within its documentation block. Both file and directory directives
+skip the marked object, including in summary tables::
+
+    ;+
+    ; This helper is private.
+    ; :meta private:
+    ;-
+    function internal_helper, value
+        return, value
+    end
+
 Source inclusion directives
 ---------------------------
 
